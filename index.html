@@ -3,35 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hook &amp; Harbor</title>
-<meta name="description" content="Hook & Harbor, a cozy offline fishing game by Crescent Bytes. Support and privacy.">
-<link rel="icon" href="icon.png">
+<title>Hook &amp; Harbor: a cozy fishing game</title>
+<meta name="description" content="Hook & Harbor is a cozy sea-and-island fishing game for Android by Crescent Bytes. Sail out, catch 79 kinds of fish, grow your island and make friends. Plays offline, no ads, for ages 9 and up.">
+<link rel="canonical" href="https://crescentbytes.github.io/">
+<meta name="theme-color" content="#2BB3C9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hook &amp; Harbor">
+<meta property="og:title" content="Hook &amp; Harbor: a cozy fishing game">
+<meta property="og:description" content="Sail out, catch 79 kinds of fish, grow your island and make friends. Plays offline, no ads.">
+<meta property="og:url" content="https://crescentbytes.github.io/">
+<meta property="og:image" content="https://crescentbytes.github.io/img/share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <img class="icon" src="icon.png" alt="Hook &amp; Harbor app icon">
-    <p class="game">Hook &amp; Harbor</p>
-    <p class="by">by Crescent Bytes</p>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
 
-  <main class="card">
-    <h1>A cozy fishing life at sea</h1>
-    <p>Sail out from your little island, find 79 kinds of fish, grow your harbour and make friends with the island folk. Hook &amp; Harbor plays fully offline, with no ads and no accounts.</p>
+<header class="sky">
+  <div class="bar">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="icon-192.png" alt="" width="44" height="44"><span>Hook &amp; Harbor</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#harbour">The game</a>
+        <a href="#fish">Fish</a>
+        <a href="#families">Families</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </div>
 
-    <h2>Help and support</h2>
-    <div class="contact">
-      Stuck, found a bug or have an idea? Write to us:<br>
-      Email: <a href="mailto:crescentbytes.games@gmail.com">crescentbytes.games@gmail.com</a>
+  <div class="hero wrap">
+    <h1><img src="img/logo.webp" width="760" height="647" alt="Hook &amp; Harbor"></h1>
+    <p class="tagline">A cozy fishing life at sea</p>
+    <div class="hero-actions">
+      <span class="capsule"><span class="dot" aria-hidden="true"></span>Coming soon to Google Play</span>
+      <a class="jelly" href="#test">Play it early</a>
+    </div>
+  </div>
+
+  <div class="shore" aria-hidden="true">
+    <img class="light" src="img/lighthouse.webp" width="300" height="397" alt="">
+    <img class="island" src="img/island.webp" width="640" height="352" alt="">
+    <img class="boat" src="img/boat.webp" width="360" height="344" alt="">
+    <img class="wren" src="img/folk/wren.webp" width="420" height="403" alt="">
+    <div class="waterline">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path class="swell" d="M-60 40 C 120 10, 260 10, 420 36 S 720 64, 900 34 S 1220 6, 1500 36 L1500 90 L-60 90 Z" fill="#8FE3EE"/>
+        <path d="M0 52 C 160 30, 300 30, 460 50 S 760 76, 940 50 S 1260 26, 1440 48 L1440 90 L0 90 Z" fill="#2BB3C9"/>
+        <path d="M0 52 C 160 30, 300 30, 460 50 S 760 76, 940 50 S 1260 26, 1440 48" fill="none" stroke="#F2FCFF" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="sea">
+
+  <section class="zone wrap" id="harbour" aria-labelledby="harbour-h">
+    <div class="zone-head">
+      <h2 class="shout" id="harbour-h">Life in the harbour</h2>
+      <p>You wash ashore on a little island with a dock and a rowboat. The harbour folk help you find your feet, and the rest of the sea is yours to explore.</p>
     </div>
 
-    <h2>Privacy</h2>
-    <p>The game collects no personal data. Everything stays on your device.</p>
-    <p><a class="btn" href="privacy.html">Read the privacy policy</a></p>
-  </main>
+    <article class="scene">
+      <div class="talk">
+        <img class="folk" src="img/folk/pepper.webp" width="224" height="480" alt="">
+        <div class="bubble">
+          <span class="who">Pepper, Harbourmaster</span>
+          <h3>Sail out and feel every bite</h3>
+          <p>Tap the sea to set a course, cast at a fishing spot and watch the float. When a fish bites, play the line against the tension dial until it tires. You don't see what's on the hook until it's landed.</p>
+        </div>
+      </div>
+      <div class="phone"><img src="img/screens/fight.webp" width="432" height="936" alt="A fish fight underwater, with the line tension dial at the top" loading="lazy"></div>
+    </article>
 
-  <footer>© 2026 Crescent Bytes</footer>
-</div>
+    <article class="scene flip">
+      <div class="talk">
+        <img class="folk" src="img/folk/miso.webp" width="329" height="480" alt="">
+        <div class="bubble">
+          <span class="who">Miso, Fish Market</span>
+          <h3>79 fish to find</h3>
+          <p>Every new catch goes in your Fishpedia, from silver minnows to sea legends you have to fight for. Fill the themed sets and earn mastery stars along the way.</p>
+        </div>
+      </div>
+      <div class="phone"><img src="img/screens/pedia.webp" width="432" height="936" alt="The Fishpedia, with caught fish shown as collectible cards" loading="lazy"></div>
+    </article>
+
+    <article class="scene">
+      <div class="talk">
+        <img class="folk" src="img/folk/juniper.webp" width="294" height="480" alt="">
+        <div class="bubble">
+          <span class="who">Juniper, Lighthouse keeper</span>
+          <h3>Keep an eye out for gold</h3>
+          <p>Now and then a fish comes up golden. Golden catches are worth three times as much, and they get their own shiny card.</p>
+        </div>
+      </div>
+      <div class="phone"><img src="img/screens/golden.webp" width="432" height="936" alt="A golden mahi-mahi catch card" loading="lazy"></div>
+    </article>
+
+    <article class="scene flip">
+      <div class="talk">
+        <img class="folk" src="img/folk/bramble.webp" width="263" height="480" alt="">
+        <div class="bubble">
+          <span class="who">Bramble, Shipwright</span>
+          <h3>A better boat for bigger fish</h3>
+          <p>Sell your catch, then trade up from the rowboat. Bigger boats carry more and reach further, and new rods, lines and bait open up new waters.</p>
+        </div>
+      </div>
+      <div class="phone"><img src="img/screens/shop.webp" width="432" height="936" alt="Bramble's shipwright shop with boats and gear to buy" loading="lazy"></div>
+    </article>
+
+    <article class="scene">
+      <div class="talk">
+        <img class="folk" src="img/folk/fern.webp" width="253" height="480" alt="">
+        <div class="bubble">
+          <span class="who">Fern, Beachcomber</span>
+          <h3>Grow your island</h3>
+          <p>Build up your home island and decorate it your way. Visit the other islands, help their keepers out and bring home what you find at sea.</p>
+        </div>
+      </div>
+      <div class="phone"><img src="img/screens/island.webp" width="432" height="936" alt="A built-up home island seen from above" loading="lazy"></div>
+    </article>
+
+    <article class="scene flip">
+      <div class="talk">
+        <img class="folk" src="img/folk/rowan.webp" width="245" height="480" alt="">
+        <div class="bubble">
+          <span class="who">Rowan, Old sailor</span>
+          <h3>The seasons follow the real months</h3>
+          <p>Some fish only bite at certain times of year, so the sea changes as the months go by. The Fishpedia tells you who's leaving soon, and day turns to night with your phone's clock.</p>
+        </div>
+      </div>
+      <div class="phone"><img src="img/screens/night.webp" width="432" height="936" alt="The home island at night under the northern lights" loading="lazy"></div>
+    </article>
+  </section>
+
+  <section class="zone wrap" id="fish" aria-labelledby="fish-h">
+    <img class="swordfish" src="img/fish/swordfish.webp" width="560" height="249" alt="" loading="lazy">
+    <div class="zone-head">
+      <h2 class="shout" id="fish-h">Who's down there?</h2>
+      <p>A few of the 79 creatures waiting in the deep. Each rarity has its own colour, just like in the game.</p>
+    </div>
+    <ul class="shelf">
+      <li class="card common"><img src="img/fish/clownfish.webp" alt="" loading="lazy"><b>Clownfish</b><span class="rarity">Common</span></li>
+      <li class="card uncommon"><img src="img/fish/puffer.webp" alt="" loading="lazy"><b>Puffer</b><span class="rarity">Uncommon</span></li>
+      <li class="card rare"><img src="img/fish/mandarin_fish.webp" alt="" loading="lazy"><b>Mandarin Fish</b><span class="rarity">Rare</span></li>
+      <li class="card rare"><img src="img/fish/sea_turtle.webp" alt="" loading="lazy"><b>Green Sea Turtle</b><span class="rarity">Rare</span></li>
+      <li class="card rare"><img src="img/fish/moon_axolotl.webp" alt="" loading="lazy"><b>Moon Axolotl</b><span class="rarity">Rare</span></li>
+      <li class="card epic"><img src="img/fish/hammerhead.webp" alt="" loading="lazy"><b>Hammerhead Shark</b><span class="rarity">Epic</span></li>
+      <li class="card epic"><img src="img/fish/manta_ray.webp" alt="" loading="lazy"><b>Manta Ray</b><span class="rarity">Epic</span></li>
+      <li class="card epic"><img src="img/fish/leafy_seadragon.webp" alt="" loading="lazy"><b>Leafy Seadragon</b><span class="rarity">Epic</span></li>
+      <li class="card legendary"><img src="img/fish/whale_shark.webp" alt="" loading="lazy"><b>Whale Shark</b><span class="rarity">Legendary</span></li>
+      <li class="card mythical"><img src="img/fish/sun_koi.webp" alt="" loading="lazy"><b>Sun Koi</b><span class="rarity">Mythical</span></li>
+      <li class="card mythical"><img src="img/fish/kraken.webp" alt="" loading="lazy"><b>The Kraken</b><span class="rarity">Mythical</span></li>
+      <li class="card secret"><div><span class="q" aria-hidden="true">?</span><b>67 more</b><span class="rarity" style="--r:#5D7F99">Still hiding</span></div></li>
+    </ul>
+  </section>
+
+  <section class="zone wrap" id="families" aria-labelledby="families-h">
+    <div class="family">
+      <div class="panel">
+        <span class="age" aria-hidden="true">9+<small>years</small></span>
+        <h2 id="families-h">Safe for the whole family</h2>
+        <p>Hook &amp; Harbor is made for players aged 9 and up, and for grown-ups who like a calm game. Nothing is ever lost for good, storms are gentle, and you can play at your own pace.</p>
+        <ul class="promises">
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No ads</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No accounts</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No chat with strangers</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Plays fully offline</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Collects no personal data</li>
+        </ul>
+        <p>Your progress is saved only on your phone. Read exactly what that means in our <a href="privacy.html">privacy policy</a>.</p>
+      </div>
+      <img class="folk" src="img/folk/biscuit.webp" width="225" height="480" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <section class="zone wrap" id="test" aria-labelledby="test-h">
+    <div class="panel test">
+      <h2 id="test-h">Play it before anyone else</h2>
+      <p>Hook &amp; Harbor is getting ready for Google Play. Before launch we're inviting players to try it on their Android phones and tell us what they think.</p>
+      <ol class="steps">
+        <li>Email us from the Google account you use on the Play Store.</li>
+        <li>We'll add you to the test and send you a link.</li>
+        <li>Open the link on your phone, install the game, and play for a couple of weeks.</li>
+      </ol>
+      <a class="jelly" href="mailto:crescentbytes.games@gmail.com?subject=Hook%20%26%20Harbor%20tester">Ask to join the test</a>
+      <p style="margin-top:16px;font-size:15px;color:#8A6440">We only use your email to add you to the test and reply to you.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="seabed">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="support.html">Help and support</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="credits.html">Credits</a>
+    </nav>
+    <p class="mail"><a href="mailto:crescentbytes.games@gmail.com">crescentbytes.games@gmail.com</a></p>
+    <p>© 2026 Crescent Bytes</p>
+    <p class="fine">Google Play is a trademark of Google LLC.</p>
+  </div>
+</footer>
 </body>
 </html>
