@@ -348,6 +348,27 @@ a { color: inherit; }
   .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 
+/* ---------- The Drowned Garden: jade water past the Lantern Gate ---------- */
+.garden::before {
+  content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(58, 170, 140, .35) 14%, rgba(40, 140, 120, .4) 86%, transparent);
+}
+.garden { isolation: isolate; }
+.postcards {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px;
+  max-width: 980px; margin: 0 auto 56px; padding: 0; list-style: none; text-align: center;
+}
+.postcards .phone { max-width: 230px; margin: 0 auto 22px; }
+.postcards li:nth-child(2) .phone { transform: rotate(2deg); }
+.postcards h3 { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; margin: 0 0 8px; color: #fff; text-shadow: 0 2px 0 rgba(13, 51, 80, .45); }
+.postcards p { margin: 0 auto; max-width: 280px; color: #E4F6FB; font-size: 17px; line-height: 1.5; }
+.garden-shelf { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.shelf-note a { color: #FFE08A; }
+@media (max-width: 760px) {
+  .postcards { grid-template-columns: 1fr; gap: 44px; }
+  .postcards .phone { max-width: 210px; }
+}
+
 /* Privacy policy section numbers */
 .policy h2 { display: flex; align-items: center; gap: 10px; font-size: 24px; margin: 30px 0 8px; }
 .policy h2 .n {
