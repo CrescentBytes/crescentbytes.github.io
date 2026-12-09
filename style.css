@@ -164,6 +164,7 @@ a { color: inherit; }
   mask-image: linear-gradient(180deg, #000, transparent);
 }
 .zone { position: relative; padding: 72px 0; }
+.zone.wrap { padding-left: 16px; padding-right: 16px; } /* keep .wrap's side gutter on phones */
 .zone-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
 .zone-head h2 { font-size: clamp(34px, 6vw, 56px); }
 .zone-head p { font-size: 19px; color: #E4F6FB; margin: 18px auto 0; max-width: 620px; }
@@ -340,7 +341,7 @@ a { color: inherit; }
   .family { grid-template-columns: 1fr; }
   .family .folk { max-width: 130px; order: -1; margin-bottom: -10px; }
   .panel { padding: 24px 18px; border-radius: 24px; }
-  .zone { padding: 56px 0; }
+  .zone { padding-top: 56px; padding-bottom: 56px; }
   .shout { -webkit-text-stroke-width: 6px; }
 }
 @media (max-width: 400px) {
@@ -513,3 +514,87 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .sticker, .talk .folk, .fizz li, .burst { animation: none; }
 }
+
+/* ---------- The Animal Islands (2026-12-08): island postcards, keeper's route ---------- */
+.isle-group {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px;
+  margin: 0 0 26px; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15;
+  color: #fff; -webkit-text-stroke: 5px var(--line); paint-order: stroke fill; text-shadow: 0 3px 0 var(--line);
+}
+.isle-group .sticker { -webkit-text-stroke: 0; text-shadow: none; font-size: 18px; }
+.isle-cards {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px;
+  max-width: 880px; margin: 0 auto 56px; padding: 0; list-style: none;
+}
+.isle {
+  --isle: var(--orange);
+  background: var(--parchment); color: var(--ink);
+  border: 4px solid var(--line); border-radius: 28px; padding: 12px 12px 20px;
+  box-shadow: 8px 9px 0 var(--line); transform: rotate(-1.2deg);
+}
+.isle:nth-child(even) { transform: rotate(1.2deg); }
+.isle img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; border: 4px solid var(--isle); }
+.isle-text { padding: 14px 8px 0; }
+.isle h3 { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; margin: 0 0 6px; }
+.isle p { margin: 0 0 12px; font-size: 17px; line-height: 1.5; }
+.who-lives {
+  display: flex; align-items: flex-start; gap: 8px; margin: 0 !important;
+  padding: 8px 14px; border-radius: 18px; background: #fff; border: 3px solid var(--line);
+  font-weight: 800; font-size: 15px !important; line-height: 1.35 !important;
+}
+.who-lives::before { /* a paw print in the island's own colour */
+  content: ""; flex: none; width: 20px; height: 20px; margin-top: 1px; background: var(--isle);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='13.5' rx='4.6' ry='3.8'/%3E%3Ccircle cx='4' cy='8.6' r='2.1'/%3E%3Ccircle cx='7.6' cy='4.6' r='2.1'/%3E%3Ccircle cx='12.4' cy='4.6' r='2.1'/%3E%3Ccircle cx='16' cy='8.6' r='2.1'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cellipse cx='10' cy='13.5' rx='4.6' ry='3.8'/%3E%3Ccircle cx='4' cy='8.6' r='2.1'/%3E%3Ccircle cx='7.6' cy='4.6' r='2.1'/%3E%3Ccircle cx='12.4' cy='4.6' r='2.1'/%3E%3Ccircle cx='16' cy='8.6' r='2.1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* The two Garden islands sit in jade water, like the Garden section further down */
+.isle-garden {
+  max-width: 980px; margin: 0 auto 64px; padding: 34px 20px 6px; border-radius: 40px;
+  background: linear-gradient(180deg, rgba(58, 170, 140, .45), rgba(40, 140, 120, .3));
+  border: 3px dashed rgba(255, 255, 255, .45);
+}
+.isle-garden .isle-cards { margin-bottom: 34px; }
+
+/* How you keep an island: a sailing route of four stops */
+.keeping { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: center; max-width: 940px; margin: 0 auto; }
+.keeping .panel h3 { margin: 0 0 14px; font-size: clamp(26px, 4vw, 32px); }
+.route { list-style: none; counter-reset: stop; padding: 0 !important; margin: 0 0 16px !important; position: relative; }
+.route::before { /* the dashed course between the stops */
+  content: ""; position: absolute; left: 17px; top: 18px; bottom: 26px; border-left: 4px dashed var(--rim);
+}
+.route li { counter-increment: stop; position: relative; padding-left: 54px; margin-bottom: 16px !important; }
+.route li::before {
+  content: counter(stop); position: absolute; left: 0; top: -2px; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--teal); color: #fff; border: 3px solid var(--line);
+  font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 19px; box-shadow: inset 0 -3px 0 var(--teal-lip);
+}
+.route b { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 19px; }
+.keeping .quick { margin: 0; padding: 14px 16px; border-radius: 18px; background: var(--sheet); border: 2px solid var(--rim); font-size: 16px; }
+.keeping .phone { max-width: 260px; transform: rotate(2.5deg); }
+
+@media (max-width: 760px) {
+  .isle-cards { grid-template-columns: 1fr; gap: 30px; max-width: 420px; margin-bottom: 44px; padding: 0 6px; }
+  .isle-garden { padding: 26px 12px 4px; border-radius: 30px; }
+  .isle-group { font-size: 24px; }
+  .keeping { grid-template-columns: 1fr; gap: 30px; }
+  .keeping .phone { max-width: 230px; }
+}
+
+/* Garden postcards: four across, and a 4:5 snapshot frame for 3D views */
+.postcards.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 1080px; }
+.postcards.four .phone { max-width: 220px; }
+.snap {
+  width: 100%; max-width: 230px; margin: 0 auto 22px; border-radius: 26px; overflow: hidden;
+  border: 4px solid var(--line); box-shadow: 10px 12px 0 rgba(8, 36, 58, .55); transform: rotate(-2deg);
+}
+.snap img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.scene .snap { max-width: 300px; justify-self: center; margin: 0; }
+@media (max-width: 1000px) { .postcards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; } }
+@media (max-width: 760px) { .postcards.four { grid-template-columns: 1fr; } .snap { max-width: 250px; } }
+
+/* The 3D "Past the Lantern Gate" card, beside a short note, inside the Garden islands box */
+.peek { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: center; max-width: 720px; margin: 0 auto 34px; }
+.peek .phone { max-width: 200px; transform: rotate(-2deg); }
+.peek h3 { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15; margin: 0 0 8px; color: #fff; -webkit-text-stroke: 5px var(--line); paint-order: stroke fill; text-shadow: 0 3px 0 var(--line); }
+.peek p { margin: 0; color: #E4F6FB; font-size: 18px; }
+@media (max-width: 760px) { .peek { grid-template-columns: 1fr; gap: 20px; text-align: center; } .peek .phone { max-width: 190px; } }
