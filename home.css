@@ -1,0 +1,287 @@
+/* Hook & Harbor landing page (T-032): the voyage. A fixed three.js sea behind the
+   page (js/voyage.js) and parchment cards that come up at each island as you
+   scroll; then "ashore": the harbour folk, the fish and the plain facts.
+   Without WebGL (no "can3d" class) the cards show still pictures instead.
+   Shared bits (jelly buttons, capsules, panels, cards, footer) are in style.css. */
+
+body.home { background: var(--lagoon); }
+
+/* ---------- Top bar over the sea ---------- */
+.bar.float { position: absolute; }
+.bar.float .brand { color: #fff; text-shadow: 0 2px 0 rgba(13, 51, 80, .5); }
+.bar.float .nav a { color: #fff; text-shadow: 0 2px 0 rgba(13, 51, 80, .45); }
+.bar.float .nav a:hover { background: rgba(13, 51, 80, .35); }
+
+/* ---------- The voyage ---------- */
+.voyage {
+  position: relative;
+  background: linear-gradient(180deg, #9FDCEF 0%, #CDEFF5 30vh, #4CC7CC 60vh, var(--lagoon) 100vh, #1A9DB6 100%);
+}
+#sea3d {
+  position: fixed; inset: 0; width: 100%; height: 100%; height: 100lvh; z-index: 0;
+  display: none; touch-action: pan-y;
+}
+.can3d .voyage { background: linear-gradient(180deg, #9FDCEF 0%, #CDEFF5 40vh, #1A9DB6 41vh, var(--lagoon) 100%); background-attachment: fixed; }
+.can3d #sea3d { display: block; opacity: 0; transition: opacity .9s ease; }
+.live #sea3d { opacity: 1; }
+.ashore #sea3d { visibility: hidden; }
+
+.stop { position: relative; z-index: 1; }
+.still { display: none; }
+html:not(.can3d) .still { display: block; }
+
+/* the hero */
+.hero {
+  min-height: 100vh; min-height: 100svh; padding: 82px 16px 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 18px;
+  text-align: center; user-select: none;
+}
+.hero h1 { margin: 0 auto; width: min(400px, 74vw, 40vh); max-width: none; }
+.hero-top .tagline {
+  margin: 4px 0 0; font-family: "Fredoka", sans-serif; font-weight: 700;
+  font-size: clamp(24px, 4.4vw, 36px); line-height: 1.1; color: #fff;
+  -webkit-text-stroke: 6px var(--deep); paint-order: stroke fill; text-shadow: 0 4px 0 var(--deep);
+}
+.hero-still { width: min(260px, 60vw); border-radius: 28px; border: 6px solid var(--deep); box-shadow: 0 14px 30px rgba(13, 51, 80, .35); }
+.hero-low { display: grid; justify-items: center; gap: 14px; max-width: 560px; }
+.lede {
+  margin: 0; padding: 12px 20px; border-radius: 22px;
+  background: rgba(255, 244, 218, .94); border: 3px solid var(--rim); box-shadow: 0 5px 0 #C9924F;
+  font-weight: 700; font-size: 17px; line-height: 1.45; color: var(--ink);
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+.set-sail {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px;
+  color: #fff; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 16px; text-decoration: none;
+  background: rgba(13, 51, 80, .55);
+}
+.set-sail svg { width: 34px; height: 28px; animation: bob 2.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-4px) rotate(-4deg); } }
+
+/* each island's stop: a tall stretch of sea, with its card near the top. The
+   camera holds on the island while the card is up, then sails on over open
+   water to the next one. */
+.can3d .stop:not(.hero) { min-height: 175vh; padding: 26vh 0 0; }
+html:not(.can3d) .stop:not(.hero) { padding: 56px 0; }
+.stop-card {
+  position: relative; width: min(440px, calc(100% - 24px)); margin: 0 0 0 max(12px, 6vw);
+  padding: 34px 24px 22px; border-radius: 30px;
+  background: var(--parchment); color: var(--ink); border: 4px solid var(--rim);
+  box-shadow: 0 8px 0 #C9924F, 0 22px 44px rgba(13, 51, 80, .3);
+}
+html:not(.can3d) .stop-card { margin: 0 auto; }
+/* mid-size screens: a slimmer card leaves the island more room */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .stop-card { width: min(390px, 50vw); margin-left: 4vw; padding: 32px 20px 20px; }
+}
+.stop-card.small { width: min(360px, calc(100% - 24px)); }
+.ribbon {
+  position: absolute; left: 18px; top: -26px; margin: 0; padding: 6px 22px 8px;
+  border-radius: 18px; transform: rotate(-2.5deg);
+  background: var(--isle); border: 3px solid #fff;
+  box-shadow: inset 0 -5px 0 color-mix(in srgb, var(--isle) 70%, #000), 0 5px 0 rgba(13, 51, 80, .35);
+  font-family: "Fredoka", sans-serif; font-weight: 700; font-size: clamp(26px, 6vw, 34px); line-height: 1.1; color: #fff;
+  -webkit-text-stroke: 5px var(--deep); paint-order: stroke fill; text-shadow: 0 3px 0 var(--deep);
+}
+.stop-card p { margin: 0 0 12px; }
+.stop-card h3 { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 21px; line-height: 1.15; margin: 18px 0 8px; }
+.where { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px !important; }
+.where .tag {
+  padding: 3px 12px; border-radius: 999px; border: 0;
+  background: var(--deep); color: #fff; font-weight: 800; font-size: 14px; box-shadow: inset 0 -3px 0 #061B2B;
+}
+.where .tag.soft { background: #fff; color: var(--deep); box-shadow: inset 0 0 0 2px var(--deep); }
+.where .tag.jade { background: #1F8C7A; box-shadow: inset 0 -3px 0 #0F5F52; }
+.who {
+  font-weight: 800; color: var(--ink-soft); font-size: 16px;
+  padding: 8px 12px 8px 40px; border-radius: 14px; background: var(--sheet);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%238A6440'%3E%3Cellipse cx='12' cy='16' rx='5' ry='4'/%3E%3Ccircle cx='6' cy='10' r='2.2'/%3E%3Ccircle cx='18' cy='10' r='2.2'/%3E%3Ccircle cx='9.5' cy='6.5' r='2.2'/%3E%3Ccircle cx='14.5' cy='6.5' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 11px 50%; background-size: 20px;
+}
+.stop-card .still { width: 100%; max-height: 420px; object-fit: cover; border-radius: 20px; border: 4px solid var(--deep); margin: 6px 0 4px; }
+
+/* the building tools, like cards in the game's build tray */
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tools li {
+  padding: 8px 10px 9px; border-radius: 16px; background: #fff; border: 3px solid var(--sheet);
+  box-shadow: 0 3px 0 var(--rim); font-size: 14px; line-height: 1.3; color: var(--ink-soft); font-weight: 700;
+}
+.tools li:last-child:nth-child(odd) { grid-column: span 2; }
+.tools b { display: block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 17px; color: var(--ink); }
+
+/* keeping an island: Sage beside the steps */
+.keep { display: grid; grid-template-columns: 82px 1fr; gap: 12px; align-items: end; margin-top: 8px; padding-top: 6px; border-top: 3px dashed var(--sheet); }
+.keep .folk { width: 82px; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .25)); }
+.keep h3 { margin-top: 10px; }
+.keep ol { margin: 0; padding-left: 20px; font-size: 16px; }
+.keep li { margin-bottom: 4px; }
+
+/* Rowan at the gate */
+.talk { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: end; margin: 6px 0 12px; }
+.talk .folk { width: 74px; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .25)); }
+.talk .bubble {
+  position: relative; margin: 0; padding: 10px 14px; border-radius: 18px; background: #fff;
+  border: 3px solid var(--deep); font-size: 16px; line-height: 1.4; box-shadow: 0 4px 0 var(--deep);
+}
+.talk .bubble b { display: block; font-family: "Fredoka", sans-serif; font-weight: 600; color: #1F8C7A; }
+
+/* the island picker: a navy capsule that sails along with the voyage */
+.chart {
+  position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5;
+  display: flex; justify-content: center; gap: 4px; width: max-content; max-width: calc(100% - 16px);
+  margin: 0 auto 14px; padding: 6px 8px; border-radius: 999px;
+  background: rgba(10, 41, 66, .9); border: 2px solid #8FD3F0; box-shadow: 0 8px 20px rgba(13, 51, 80, .35);
+}
+.chart a {
+  display: grid; justify-items: center; gap: 2px; min-width: 44px; min-height: 44px; padding: 4px 6px;
+  border-radius: 999px; color: #fff; text-decoration: none; font-weight: 800; font-size: 12px; line-height: 1;
+}
+.chart i {
+  display: block; width: 22px; height: 22px; border-radius: 50%; background: var(--isle);
+  border: 3px solid #fff; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25); transition: transform .2s cubic-bezier(.3, 1.8, .5, 1);
+}
+.chart a[aria-current] { background: var(--orange); box-shadow: inset 0 -4px 0 var(--orange-lip); }
+.chart a[aria-current] i { transform: scale(1.18); }
+html:not(.live) .chart { display: none; }
+
+/* ---------- Ashore ---------- */
+.ashore { position: relative; z-index: 2; background: var(--parchment); color: var(--ink); padding-bottom: 40px; }
+.shoreline { display: block; width: 100%; height: 50px; margin-top: -48px; }
+.board { padding-top: 56px; padding-bottom: 8px; }
+.board > .shout { font-size: clamp(34px, 6vw, 52px); text-align: center; }
+.board > .intro { text-align: center; max-width: 620px; margin: 14px auto 26px; font-weight: 700; color: var(--ink-soft); }
+
+/* the screens, in a row you can swipe */
+.screens {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 230px); gap: 18px;
+  overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 16px 18px; margin: 0 -16px; list-style: none;
+  scrollbar-width: none;
+}
+.screens::-webkit-scrollbar { display: none; }
+.screens:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 20px; }
+
+/* under the strip: two jelly arrows and a navy capsule with an orange fill */
+.reel-bar { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px auto 0; max-width: 520px; }
+.reel-bar[hidden] { display: none; }
+.reel-btn {
+  flex: none; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #fff; cursor: pointer;
+  display: grid; place-items: center; color: #fff; position: relative; padding: 0;
+  background: linear-gradient(180deg, var(--orange-hi), var(--orange) 60%);
+  box-shadow: inset 0 -5px 0 var(--orange-lip), 0 5px 0 var(--orange-lip), 0 8px 14px rgba(13, 51, 80, .3);
+  transition: transform .12s, box-shadow .12s, filter .2s;
+}
+.reel-btn::after { content: ""; position: absolute; left: 12px; right: 12px; top: 5px; height: 11px; border-radius: 99px; background: rgba(255, 255, 255, .45); }
+.reel-btn svg { width: 24px; height: 24px; position: relative; z-index: 1; filter: drop-shadow(0 2px 0 rgba(150, 75, 0, .45)); }
+.reel-btn.prev svg { transform: scaleX(-1); }
+.reel-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.reel-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: inset 0 -3px 0 var(--orange-lip), 0 2px 0 var(--orange-lip), 0 4px 8px rgba(13, 51, 80, .3); }
+.reel-btn:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+.reel-btn:disabled { filter: grayscale(.85) brightness(1.15); opacity: .55; cursor: default; }
+.reel-track {
+  position: relative; flex: 1; height: 18px; border-radius: 99px; overflow: hidden;
+  background: var(--deep); box-shadow: inset 0 3px 0 rgba(0, 0, 0, .35), 0 0 0 3px #fff, 0 4px 0 3px rgba(13, 51, 80, .18);
+}
+.reel-fill {
+  position: absolute; top: 3px; bottom: 3px; left: 0; width: 30%; border-radius: 99px;
+  background: linear-gradient(180deg, var(--orange-hi), var(--orange)); box-shadow: inset 0 -3px 0 var(--orange-lip);
+}
+.reel-fill::after { content: ""; position: absolute; left: 6px; right: 6px; top: 2px; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .5); }
+@media (prefers-reduced-motion: reduce) { .reel-btn { transition: none; } }
+@media (min-width: 1100px) { .screens { justify-content: center; } }
+.screens li { scroll-snap-align: center; }
+.screens img { width: 100%; aspect-ratio: 432 / 936; object-fit: cover; border-radius: 26px; border: 6px solid var(--deep); box-shadow: 0 8px 0 rgba(13, 51, 80, .25); background: var(--deep); }
+.screens h3 { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 20px; margin: 12px 0 2px; }
+.screens p { margin: 0; font-size: 16px; line-height: 1.4; }
+
+/* the harbour folk on the dock */
+.dock { position: relative; margin: 0 -16px; }
+.dock::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; z-index: 0;
+  background: repeating-linear-gradient(90deg, #B97B45 0 58px, #A66A38 58px 62px);
+  border-top: 6px solid #D99A5B; box-shadow: 0 10px 0 #7C4C27;
+}
+.folk-row {
+  position: relative; z-index: 1; display: flex; gap: 4px; align-items: flex-end; justify-content: safe center;
+  overflow-x: auto; padding: 150px 24px 30px; margin: 0; list-style: none; scrollbar-width: none;
+}
+.folk-row::-webkit-scrollbar { display: none; }
+.folk-row li { position: relative; flex: none; }
+.folk-row button {
+  display: grid; justify-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: inherit; touch-action: manipulation;
+}
+.folk-row img { height: clamp(150px, 26vw, 220px); width: auto; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .28)); transform-origin: 50% 100%; transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+.folk-row button:hover img, .folk-row .talking img { transform: translateY(-6px) rotate(-2deg); }
+.folk-row .name {
+  position: relative; z-index: 2; padding: 2px 12px; border-radius: 999px; background: var(--deep); color: #fff;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 16px; box-shadow: 0 3px 0 #061B2B;
+}
+.folk-row .talking .name { background: var(--orange); box-shadow: 0 3px 0 var(--orange-lip); }
+.say {
+  position: absolute; left: 50%; bottom: calc(100% - 30px); width: 220px; margin: 0; padding: 10px 14px; z-index: 3;
+  transform: translate(-50%, 8px) scale(.9); opacity: 0; pointer-events: none;
+  background: #fff; border: 3px solid var(--deep); border-radius: 18px; box-shadow: 0 4px 0 var(--deep);
+  font-size: 15px; line-height: 1.35; font-weight: 700; transition: opacity .15s, transform .2s cubic-bezier(.3, 1.6, .5, 1);
+}
+.say b { display: block; font-family: "Fredoka", sans-serif; font-weight: 600; color: #0F6E9C; }
+.say::after { content: ""; position: absolute; left: 50%; bottom: -12px; width: 18px; height: 18px; background: #fff; border-right: 3px solid var(--deep); border-bottom: 3px solid var(--deep); transform: translateX(-50%) rotate(45deg); }
+.folk-row .talking .say { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+.folk-row li:first-child .say { left: 0; transform: translate(0, 8px) scale(.9); }
+.folk-row li:first-child.talking .say { transform: translate(0, -6px) scale(1); }
+.folk-row li:first-child .say::after { left: 40px; }
+
+/* the fish: Garden fish get a jade corner */
+.shelf .card.garden::before { content: none; } /* style.css's wide Garden band is not for cards */
+.card .from {
+  display: inline-block; margin: 6px 0 0 4px; padding: 1px 10px; border-radius: 999px;
+  background: #1F8C7A; color: #fff; font-weight: 800; font-size: 13px;
+}
+.shelf-note { color: var(--ink-soft); font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.shelf-note .key { padding: 1px 10px; border-radius: 999px; background: #1F8C7A; color: #fff; font-size: 13px; font-weight: 800; }
+
+.ledger { max-width: 860px; margin: 0 auto; }
+.ledger .never { margin-top: 12px; justify-content: flex-start; }
+.ledger .never-head { text-align: left; margin-top: 22px; font-size: 22px; }
+
+.test { position: relative; padding-top: 40px; }
+.test .folk { width: 150px; margin: -110px auto 4px; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .3)); }
+.small-print { margin-top: 16px; font-size: 15px; color: var(--ink-soft); }
+#test { padding-top: 120px; }
+
+/* ---------- Wider screens: the card on the left, the island on the right ---------- */
+@media (max-width: 760px) {
+  .bar.float .nav a:not([href="support.html"]) { display: none; }
+  .can3d .stop:not(.hero) { padding-top: 58vh; min-height: 190vh; }
+  .stop-card { margin: 0 auto; }
+  .chart span { display: none; }
+  .chart a[aria-current] span { display: block; }
+  .chart a { min-width: 40px; padding: 6px; }
+  .lede { font-size: 16px; }
+}
+@media (max-width: 400px) {
+  .tools { grid-template-columns: 1fr; }
+  .tools li:last-child:nth-child(odd) { grid-column: auto; }
+}
+
+/* ---------- Less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .set-sail svg { animation: none; }
+  .can3d #sea3d { transition: none; }
+  .folk-row img, .say, .chart i { transition: none; }
+}
+
+/* the picker waits until the trip starts */
+html[data-isle="harbour"] .chart { opacity: 0; pointer-events: none; }
+.chart { transition: opacity .3s; }
+
+/* on a narrow screen the dock slides sideways: fade its ends so it reads as more to see */
+@media (max-width: 900px) {
+  .folk-row { justify-content: flex-start; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 40px), transparent); }
+}
+
+/* phones: the Garden pill always gets its own line, so every Garden card matches */
+@media (max-width: 560px) {
+  .card .from { display: table; margin: 5px auto 0; }
+  .shelf-note { display: block; text-align: center; }
+  .shelf-note .key { display: inline-block; margin-right: 6px; }
+}

@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hook &amp; Harbor: a cozy fishing game</title>
-<meta name="description" content="Hook & Harbor is a cozy sea-and-island fishing game for Android by Crescent Bytes. Sail out, catch 79 kinds of fish, grow your island, look after islands full of animals and make friends, then open the Lantern Gate to the Drowned Garden. Plays offline, no ads, for ages 9 and up.">
+<meta name="description" content="Hook & Harbor is a cozy sea-and-island fishing game for Android by Crescent Bytes. Sail between islands, catch 160 kinds of sea creatures, build up your own island and look after islands full of animals. Plays offline, no ads, for ages 9 and up.">
 <link rel="canonical" href="https://crescentbytes.github.io/">
 <meta name="theme-color" content="#2BB3C9">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hook &amp; Harbor">
 <meta property="og:title" content="Hook &amp; Harbor: a cozy fishing game">
-<meta property="og:description" content="Sail out, catch 79 kinds of fish, grow your island and look after islands full of animals. Plays offline, no ads.">
+<meta property="og:description" content="Sail between islands, catch 160 kinds of sea creatures, build up your island and look after islands full of animals. Plays offline, no ads.">
 <meta property="og:url" content="https://crescentbytes.github.io/">
 <meta property="og:image" content="https://crescentbytes.github.io/img/share.jpg">
 <meta property="og:image:width" content="1024">
@@ -19,391 +19,249 @@
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+// The 3D sea runs only with WebGL, and not when the phone asks to save data.
+// Without it (or until it loads) the page shows still pictures.
+(function () {
+  var c = document.createElement('canvas'), gl = null;
+  try { gl = c.getContext('webgl2') || c.getContext('webgl'); } catch (e) {}
+  if (gl && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('can3d');
+})();
+</script>
 <link rel="stylesheet" href="style.css?v=54618979">
+<link rel="stylesheet" href="home.css?v=acf88e08">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="sky">
-  <div class="bar">
-    <div class="wrap">
-      <a class="brand" href="./"><img src="icon-192.png" alt="" width="44" height="44"><span>Hook &amp; Harbor</span></a>
-      <nav class="nav" aria-label="Main">
-        <a href="#harbour">The game</a>
-        <a href="#islands">Islands</a>
-        <a href="#garden">Garden</a>
-        <a href="#pricing">Price</a>
-        <a href="#families">Families</a>
-        <a href="support.html">Support</a>
-      </nav>
-    </div>
-  </div>
-
-  <div class="hero wrap">
-    <h1><img src="img/logo.webp" width="760" height="647" alt="Hook &amp; Harbor"></h1>
-    <p class="tagline">A cozy fishing life at sea</p>
-    <div class="hero-actions">
-      <span class="capsule"><span class="dot" aria-hidden="true"></span>Coming soon to Google Play</span>
-      <a class="jelly" href="#test">Play it early</a>
-    </div>
-    <ul class="hero-stickers" aria-label="At a glance">
-      <li class="sticker gold" style="--tilt:-5deg">Free to play!</li>
-      <li class="sticker pink" style="--tilt:4deg;--d:-1s">160 sea creatures</li>
-      <li class="sticker mint" style="--tilt:-3deg;--d:-2s">No ads, ever</li>
-      <li class="sticker gold" style="--tilt:3deg;--d:-1.5s">Islands full of animals</li>
-      <li class="sticker sky" style="--tilt:5deg;--d:-.5s">Plays offline</li>
-    </ul>
-  </div>
-
-  <div class="shore" aria-hidden="true">
-    <img class="light" src="img/lighthouse.webp" width="300" height="397" alt="">
-    <img class="island" src="img/island.webp" width="640" height="352" alt="">
-    <img class="boat" src="img/boat.webp" width="360" height="344" alt="">
-    <img class="wren" src="img/folk/wren.webp" width="420" height="403" alt="">
-    <div class="waterline">
-      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
-        <path class="swell" d="M-60 40 C 120 10, 260 10, 420 36 S 720 64, 900 34 S 1220 6, 1500 36 L1500 90 L-60 90 Z" fill="#8FE3EE"/>
-        <path d="M0 52 C 160 30, 300 30, 460 50 S 760 76, 940 50 S 1260 26, 1440 48 L1440 90 L0 90 Z" fill="#2BB3C9"/>
-        <path d="M0 52 C 160 30, 300 30, 460 50 S 760 76, 940 50 S 1260 26, 1440 48" fill="none" stroke="#F2FCFF" stroke-width="6" stroke-linecap="round"/>
-      </svg>
-    </div>
+<header class="bar float">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon-192.png" alt="" width="44" height="44"><span>Hook &amp; Harbor</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#isles">Islands</a>
+      <a href="#folk">Folk</a>
+      <a href="#fish">Fish</a>
+      <a href="#families">Families</a>
+      <a href="support.html">Support</a>
+    </nav>
   </div>
 </header>
 
-<main id="main" class="sea">
-  <ul class="fizz" aria-hidden="true">
-    <li style="--x:4%;--s:18px;--t:14s;--d:-2s"></li><li style="--x:11%;--s:10px;--t:11s;--d:-7s"></li>
-    <li style="--x:19%;--s:26px;--t:17s;--d:-4s"></li><li style="--x:31%;--s:12px;--t:12s;--d:-9s"></li>
-    <li style="--x:46%;--s:16px;--t:15s;--d:-1s"></li><li style="--x:58%;--s:22px;--t:18s;--d:-11s"></li>
-    <li style="--x:67%;--s:10px;--t:10s;--d:-5s"></li><li style="--x:76%;--s:28px;--t:19s;--d:-8s"></li>
-    <li style="--x:86%;--s:14px;--t:13s;--d:-3s"></li><li style="--x:94%;--s:20px;--t:16s;--d:-12s"></li>
-  </ul>
+<main id="main">
+<div class="voyage">
+  <canvas id="sea3d" aria-hidden="true"></canvas>
 
-  <section class="zone wrap" id="harbour" aria-labelledby="harbour-h">
-    <div class="zone-head">
-      <h2 class="shout" id="harbour-h">Life in the harbour</h2>
-      <p>You wash ashore on a little island with a dock and a rowboat. The harbour folk help you find your feet, and the rest of the sea is yours to explore.</p>
+  <section class="hero stop" data-stop="harbour" aria-labelledby="hero-h">
+    <div class="hero-top">
+      <h1 id="hero-h"><img src="img/logo.webp" width="760" height="647" alt="Hook &amp; Harbor"></h1>
+      <p class="tagline">A cozy fishing life at sea</p>
     </div>
-
-    <article class="scene">
-      <div class="talk">
-        <img class="folk" src="img/folk/pepper.webp" width="224" height="480" alt="">
-        <div class="bubble">
-          <span class="who">Pepper, Harbourmaster</span>
-          <h3>Sail out and feel every bite</h3>
-          <p>Tap the sea to set a course, cast at a fishing spot and watch the float. When a fish bites, play the line against the tension dial until it tires. You don't see what's on the hook until it's landed.</p>
-        </div>
+    <img class="still hero-still" src="img/screens/island.webp" width="432" height="936" alt="A built-up home island seen from above" fetchpriority="low">
+    <div class="hero-low">
+      <p class="lede">Sail a little boat between islands, catch 160 kinds of sea creatures, and build up an island that's all yours.</p>
+      <div class="hero-actions">
+        <span class="capsule"><span class="dot" aria-hidden="true"></span>Coming soon to Google Play</span>
+        <a class="jelly" href="#test">Join the test</a>
       </div>
-      <div class="phone"><img src="img/screens/fight.webp" width="432" height="936" alt="A fish fight underwater, with the line tension dial at the top" loading="lazy"></div>
-    </article>
-
-    <article class="scene flip">
-      <div class="talk">
-        <img class="folk" src="img/folk/miso.webp" width="329" height="480" alt="">
-        <div class="bubble">
-          <span class="who">Miso, Fish Market</span>
-          <h3>79 fish to find</h3>
-          <p>Every new catch goes in your Fishpedia, from silver minnows to sea legends you have to fight for. Fill the themed sets and earn mastery stars along the way. Past the Lantern Gate, the Drowned Garden hides 81 more, three new legends among them.</p>
-        </div>
-      </div>
-      <div class="phone"><img src="img/screens/pedia.webp" width="432" height="936" alt="The Fishpedia, with caught fish shown as collectible cards" loading="lazy"></div>
-    </article>
-
-    <article class="scene">
-      <div class="talk">
-        <img class="folk" src="img/folk/juniper.webp" width="294" height="480" alt="">
-        <div class="bubble">
-          <span class="who">Juniper, Lighthouse keeper</span>
-          <h3>Keep an eye out for gold</h3>
-          <p>Now and then a fish comes up golden. Golden catches are worth three times as much, and they get their own shiny card.</p>
-        </div>
-      </div>
-      <div class="phone"><img src="img/screens/golden.webp" width="432" height="936" alt="A golden mahi-mahi catch card" loading="lazy"></div>
-    </article>
-
-    <article class="scene flip">
-      <div class="talk">
-        <img class="folk" src="img/folk/bramble.webp" width="263" height="480" alt="">
-        <div class="bubble">
-          <span class="who">Bramble, Shipwright</span>
-          <h3>A better boat for bigger fish</h3>
-          <p>Sell your catch, then trade up from the rowboat. Bigger boats carry more, a stronger crew rows further, and new rods, lines and bait bring up bigger fish. If the crew gets tired, they just row on slowly until they get their breath back.</p>
-        </div>
-      </div>
-      <div class="phone"><img src="img/screens/shop.webp" width="432" height="936" alt="Bramble's shipwright shop with boats and gear to buy" loading="lazy"></div>
-    </article>
-
-    <article class="scene">
-      <div class="talk">
-        <img class="folk" src="img/folk/fern.webp" width="253" height="480" alt="">
-        <div class="bubble">
-          <span class="who">Fern, Beachcomber</span>
-          <h3>Grow your island</h3>
-          <p>Build up your home island and decorate it your way. Visit the other islands, help their keepers out and bring home what you find at sea.</p>
-        </div>
-      </div>
-      <div class="phone"><img src="img/screens/island.webp" width="432" height="936" alt="A built-up home island seen from above" loading="lazy"></div>
-    </article>
-
-    <article class="scene flip">
-      <div class="talk">
-        <img class="folk" src="img/folk/rowan.webp" width="245" height="480" alt="">
-        <div class="bubble">
-          <span class="who">Rowan, Old sailor</span>
-          <h3>The seasons follow the real months</h3>
-          <p>Some fish only bite at certain times of year, so the sea changes as the months go by. The Fishpedia tells you who's leaving soon, and day turns to night with your phone's clock.</p>
-        </div>
-      </div>
-      <div class="phone"><img src="img/screens/night.webp" width="432" height="936" alt="The home island at night under the northern lights" loading="lazy"></div>
-    </article>
+      <a class="set-sail" href="#isles">
+        <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M8 28h32l-5 7H13z" fill="#FFF4DA" stroke="#0D3350" stroke-width="3" stroke-linejoin="round"/><path d="M24 4v22M24 6l12 18H24z" fill="#FF9A14" stroke="#0D3350" stroke-width="3" stroke-linejoin="round"/></svg>
+        <span>Scroll to set sail</span>
+      </a>
+    </div>
   </section>
 
-  <div class="wavy" aria-hidden="true"></div>
-  <section class="zone wrap isles" id="islands" aria-labelledby="islands-h">
-    <div class="zone-head">
-      <h2 class="shout" id="islands-h">Islands full of animals</h2>
-      <p>Captain Wren turned little rocks all over the sea into homes for animals the storms washed up. Then the mist closed in. Find the islands again and become their keeper: 22 animals wait in the home sea, and 32 more past the Lantern Gate.</p>
-    </div>
+  <div id="isles"></div>
 
-    <article class="scene">
-      <div class="talk">
-        <img class="folk" src="img/folk/sage.webp" width="263" height="480" alt="">
-        <div class="bubble">
-          <span class="who">Sage, Navigator</span>
-          <h3>Ask the old wolf for the way</h3>
-          <p>Sage was Wren's navigator. He lives in the Chart Room under the lighthouse, and for shells he draws a circle on your map and gives you a riddle. The island is somewhere inside. Sailing there and spotting it is up to you.</p>
-        </div>
-      </div>
-      <div class="phone"><img src="img/screens/sage.webp" width="432" height="936" alt="Sage the grey wolf in the Chart Room, selling a chart with a riddle about Whisker Key" loading="lazy"></div>
-    </article>
-
-    <h3 class="isle-group"><span class="sticker mint" style="--tilt:-3deg">Free</span> In the home sea</h3>
-    <ul class="isle-cards">
-      <li class="isle" style="--isle:#D9683F">
-        <img src="img/isles/whisker_key.webp" width="640" height="800" alt="Whisker Key: cats asleep on the dock and the beach, a pelican on a post and an otter in the water" loading="lazy">
-        <div class="isle-text">
-          <h3>Whisker Key</h3>
-          <p>A sunny key of tumbledown huts and sleepy cats. They'd like a fish, please. Any fish.</p>
-          <p class="who-lives">Ten cats, a pelican and an otter</p>
-        </div>
-      </li>
-      <li class="isle" style="--isle:#C4473A">
-        <img src="img/isles/clover_holm.webp" width="640" height="800" alt="Clover Holm: a red barn on green hills, with a cow, a horse, sheep, a pug and a seal on the dock" loading="lazy">
-        <div class="isle-text">
-          <h3>Clover Holm</h3>
-          <p>A farm island with a red barn and an apple orchard. Bring driftwood to mend its fences.</p>
-          <p class="who-lives">A cow, sheep, hens, ducks, a llama, a pug and Russet the fox</p>
-        </div>
-      </li>
-    </ul>
-
-    <div class="isle-garden">
-      <h3 class="isle-group"><span class="sticker gold" style="--tilt:3deg">Drowned Garden</span> Past the Lantern Gate</h3>
-      <ul class="isle-cards">
-        <li class="isle" style="--isle:#F49AC1">
-          <img src="img/isles/toybox_isle.webp" width="640" height="800" alt="Toybox Isle: a hill of stacked candy-coloured bricks, with square animals on a pink dock" loading="lazy">
-          <div class="isle-text">
-            <h3>Toybox Isle</h3>
-            <p>Everything here is square, the animals too, and they're very proud of it. They turn your sea junk into toys.</p>
-            <p class="who-lives">Sixteen cube animals, from a lion to a bee</p>
-          </div>
-        </li>
-        <li class="isle" style="--isle:#5FB8A6">
-          <img src="img/isles/ember_hollow.webp" width="640" height="800" alt="Ember Hollow: a dark crag with glowing mushrooms, two slimes, puffins and a dragon asleep on the rocks" loading="lazy">
-          <div class="isle-text">
-            <h3>Ember Hollow</h3>
-            <p>A dark crag of glowing mushrooms, where friendly monsters hide. A sleepy dragon keeps the shiny things you bring.</p>
-            <p class="who-lives">A snoring dragon, slimes, bats, and a skeleton who'd love you to come to tea</p>
-          </div>
-        </li>
+  <section class="stop" data-stop="home" aria-labelledby="home-h" style="--isle:#FF9A14">
+    <div class="stop-card">
+      <h2 class="ribbon" id="home-h">Your island</h2>
+      <p class="where"><span class="tag">Home sea</span></p>
+      <p>You wash ashore with a rowboat and a tiny dock. Fish from it, sell your catch at the harbour, and grow your island one size at a time: new ground, new homes, new friends.</p>
+      <h3>Build it your way</h3>
+      <ul class="tools" aria-label="Building tools">
+        <li><b>Six tabs</b>Harbour, Nature, Paths, Homes, Islands and Pets</li>
+        <li><b>Turn, Move, Store</b>Spin a piece, slide it, or keep it for later</li>
+        <li><b>Undo</b>Changed your mind? Take the last step back</li>
+        <li><b>Clear brush</b>Clear wild trees and grass, one spot or a whole patch</li>
+        <li><b>Fence lines</b>Drag once and a whole fence follows</li>
       </ul>
-      <div class="peek">
-        <div class="phone"><img src="img/screens/isle_card.webp" width="432" height="936" alt="The Past the Lantern Gate card: Ember Hollow turning in 3D, with its tower, dock and sleeping dragon" loading="lazy"></div>
-        <div>
-          <h3>Take a peek first</h3>
-          <p>You don't have to guess what's past the gate. Tap a misty island on your map, or look in Sage's charts, and it turns in 3D in front of you, with everyone who lives there.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="keeping">
-      <div class="panel">
-        <h3>How you keep an island</h3>
-        <ol class="route">
-          <li><b>Find it.</b> Buy a chart from Sage, then sail into the circle until you spot the island.</li>
-          <li><b>Light the keeper's lantern</b> on its little dock, and give the island a name of your own.</li>
-          <li><b>Bring a gift each day.</b> Every island has its favourite. Its warmth grows from shy to settled to thriving, and more animals come out to say hello.</li>
-          <li><b>Watch it thrive.</b> Each island has a big moment of its own, and gives you a keepsake for your home island.</li>
-        </ol>
-        <p class="quick">Once you keep an island, Sage's <b>Quick Sail</b> takes you from your dock to its dock in a blink. Everything is paid in shells you earn by fishing, and warmth never goes down.</p>
-      </div>
-      <div class="phone"><img src="img/screens/keeper.webp" width="432" height="936" alt="Whisker Key's keeper page: today's gift, any fish from your hold, and the island's warmth" loading="lazy"></div>
+      <img class="still" src="img/screens/island.webp" width="432" height="936" alt="A built-up home island seen from above" loading="lazy">
     </div>
   </section>
 
-  <div class="wavy" aria-hidden="true"></div>
-  <section class="zone wrap" id="fish" aria-labelledby="fish-h">
-    <img class="swordfish" src="img/fish/swordfish.webp" width="560" height="249" alt="" loading="lazy">
-    <div class="zone-head">
-      <h2 class="shout" id="fish-h">Who's down there?</h2>
-      <p>A few of the 79 creatures in the home sea. Each rarity has its own colour, just like in the game.</p>
+  <section class="stop" data-stop="whisker_key" aria-labelledby="wk-h" style="--isle:#E8774A">
+    <div class="stop-card">
+      <h2 class="ribbon" id="wk-h">Whisker Key</h2>
+      <p class="where"><span class="tag">Home sea</span><span class="tag soft">20 animals</span></p>
+      <p>A sunny key of fishing huts and sleepy cats. A lucky cat watches from the stone platform at the top, and a spring on the terrace spills over the cliff into the sea. The cats would like a fish, please. Any fish.</p>
+      <p class="who">Thirteen cats, five kittens, a pelican and a sea otter</p>
+      <img class="still" src="img/isles/whisker_key.webp" width="640" height="800" alt="Whisker Key from the sea" loading="lazy">
+      <div class="keep">
+        <img class="folk" src="img/folk/sage.webp" width="263" height="480" alt="" loading="lazy">
+        <div>
+          <h3>How you keep an island</h3>
+          <ol>
+            <li>Buy a chart from Sage the navigator and sail until you spot it.</li>
+            <li>Light the keeper's lantern and give the island a name.</li>
+            <li>Bring a gift each day, and more animals come out to say hello.</li>
+          </ol>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <section class="stop" data-stop="clover_holm" aria-labelledby="ch-h" style="--isle:#4FAE6A">
+    <div class="stop-card">
+      <h2 class="ribbon" id="ch-h">Clover Holm</h2>
+      <p class="where"><span class="tag">Home sea</span><span class="tag soft">24 animals</span></p>
+      <p>A farm in the shape of a clover, up on three levels of green cliffs. A stream winds past two ponds and over two waterfalls, and the windmill turns above the barn. Bring driftwood to mend the fences.</p>
+      <p class="who">Cows, sheep, pigs, hens, ducks, a llama, a pug, a seal and Russet the fox</p>
+      <img class="still" src="img/isles/clover_holm.webp" width="640" height="800" alt="Clover Holm from the sea" loading="lazy">
+    </div>
+  </section>
+
+  <section class="stop gate" data-stop="gate" aria-labelledby="gate-h" style="--isle:#33B5A0">
+    <div class="stop-card">
+      <h2 class="ribbon" id="gate-h">Past the Lantern Gate</h2>
+      <p class="where"><span class="tag jade">The Drowned Garden</span></p>
+      <div class="talk">
+        <img class="folk" src="img/folk/rowan.webp" width="245" height="480" alt="" loading="lazy">
+        <p class="bubble"><b>Rowan, old sailor</b>North of home, an old stone wall rises out of the sea. Light its three lanterns with glowing fish and the gate will open.</p>
+      </div>
+      <p>Behind it lies the Drowned Garden: jade water, sunken columns and 81 new creatures, three legends among them. Relight the old stone lanterns, fish up sunken treasure, follow the turtle herd and visit Sunstone's little town.</p>
+      <img class="still" src="img/screens/garden_rainbow.webp" width="432" height="936" alt="A rainbow over the Garden's sunken columns" loading="lazy">
+    </div>
+  </section>
+
+  <section class="stop" data-stop="toybox_isle" aria-labelledby="tb-h" style="--isle:#F07AB0">
+    <div class="stop-card">
+      <h2 class="ribbon" id="tb-h">Toybox Isle</h2>
+      <p class="where"><span class="tag jade">Drowned Garden</span><span class="tag soft">22 animals</span></p>
+      <p>Everything here is square, the animals too, and they're very proud of it. A hill of stacked bricks, a toy train going round, and a whole zoo that turns your sea junk into toys.</p>
+      <p class="who">A lion, an elephant, a giraffe, a panda, a bee and seventeen more cube animals</p>
+      <img class="still" src="img/isles/toybox_isle.webp" width="640" height="800" alt="Toybox Isle from the sea" loading="lazy">
+    </div>
+  </section>
+
+  <section class="stop" data-stop="ember_hollow" aria-labelledby="eh-h" style="--isle:#7C5CC4">
+    <div class="stop-card">
+      <h2 class="ribbon" id="eh-h">Ember Hollow</h2>
+      <p class="where"><span class="tag jade">Drowned Garden</span><span class="tag soft">24 animals</span></p>
+      <p>A dark crag round a hidden lagoon, lit by glowing mushrooms. Smoulder the dragon is awake: she circles the lagoon and keeps every shiny thing you bring.</p>
+      <p class="who">Slimes, bats, frogs, puffins, a baby dragon and a skeleton who'd love you to come to tea</p>
+      <img class="still" src="img/isles/ember_hollow.webp" width="640" height="800" alt="Ember Hollow from the sea" loading="lazy">
+    </div>
+  </section>
+
+  <nav class="chart" aria-label="Sail to an island">
+    <a href="#home-h" data-go="home" style="--isle:#FF9A14"><i></i><span>Home</span></a>
+    <a href="#wk-h" data-go="whisker_key" style="--isle:#E8774A"><i></i><span>Whisker</span></a>
+    <a href="#ch-h" data-go="clover_holm" style="--isle:#4FAE6A"><i></i><span>Clover</span></a>
+    <a href="#gate-h" data-go="gate" style="--isle:#33B5A0"><i></i><span>Gate</span></a>
+    <a href="#tb-h" data-go="toybox_isle" style="--isle:#F07AB0"><i></i><span>Toybox</span></a>
+    <a href="#eh-h" data-go="ember_hollow" style="--isle:#7C5CC4"><i></i><span>Ember</span></a>
+  </nav>
+</div>
+
+<div class="ashore">
+  <svg class="shoreline" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 10, 320 12, 480 34 S 800 66, 980 38 S 1280 8, 1440 30 L1440 70 L0 70 Z" fill="#FFF4DA"/><path d="M0 40 C 180 10, 320 12, 480 34 S 800 66, 980 38 S 1280 8, 1440 30" fill="none" stroke="#F2FCFF" stroke-width="7" stroke-linecap="round"/></svg>
+
+  <section class="board wrap" id="sea" aria-labelledby="sea-h">
+    <h2 class="shout" id="sea-h">Out at sea</h2>
+    <p class="intro">Tap the sea to set a course, cast at a fishing spot and watch the float. You don't see what's on the hook until it's landed.</p>
+    <div class="reel">
+    <ul class="screens" id="screens" tabindex="0" aria-label="Game screens">
+      <li><img src="img/screens/fight.webp" width="432" height="936" alt="A fish fight underwater, with the line tension dial at the top" loading="lazy"><h3>Feel every bite</h3><p>Play the line against the tension dial until the fish tires.</p></li>
+      <li><img src="img/screens/pedia.webp" width="432" height="936" alt="The Fishpedia, with caught fish shown as cards" loading="lazy"><h3>Fill your Fishpedia</h3><p>Every new catch gets a card. Fill the themed sets and earn stars.</p></li>
+      <li><img src="img/screens/golden.webp" width="432" height="936" alt="A golden mahi-mahi catch card" loading="lazy"><h3>Watch for gold</h3><p>Now and then a fish comes up golden, worth three times as much.</p></li>
+      <li><img src="img/screens/night.webp" width="432" height="936" alt="The home island at night under the northern lights" loading="lazy"><h3>Real seasons</h3><p>Some fish only bite in certain months, and night falls with your phone's clock.</p></li>
+      <li><img src="img/screens/shop.webp" width="432" height="936" alt="Bramble's shipwright shop with boats and gear" loading="lazy"><h3>A bigger boat</h3><p>Trade up from the rowboat for more room, a stronger crew and better rods.</p></li>
+    </ul>
+      <div class="reel-bar" hidden>
+        <button class="reel-btn prev" type="button" aria-controls="screens" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="reel-track" aria-hidden="true"><span class="reel-fill"></span></span>
+        <button class="reel-btn next" type="button" aria-controls="screens" aria-label="More screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="board wrap" id="folk" aria-labelledby="folk-h">
+    <h2 class="shout" id="folk-h">The harbour folk</h2>
+    <p class="intro">Tap someone on the dock to say hello.</p>
+    <div class="dock">
+      <ul class="folk-row">
+        <li><button type="button" aria-describedby="say-pepper"><img src="img/folk/pepper.webp" width="224" height="480" alt="" loading="lazy"><span class="name">Pepper</span></button><p class="say" id="say-pepper"><b>Harbourmaster</b>Welcome ashore! Your boat's tied up, your hold's empty. Let's fix that.</p></li>
+        <li><button type="button" aria-describedby="say-miso"><img src="img/folk/miso.webp" width="329" height="480" alt="" loading="lazy"><span class="name">Miso</span></button><p class="say" id="say-miso"><b>Fish market</b>Bring me anything with fins. Something golden, and I'll pay three times over.</p></li>
+        <li><button type="button" aria-describedby="say-bramble"><img src="img/folk/bramble.webp" width="263" height="480" alt="" loading="lazy"><span class="name">Bramble</span></button><p class="say" id="say-bramble"><b>Shipwright</b>That rowboat's done well. Want something with a sail?</p></li>
+        <li><button type="button" aria-describedby="say-juniper"><img src="img/folk/juniper.webp" width="294" height="480" alt="" loading="lazy"><span class="name">Juniper</span></button><p class="say" id="say-juniper"><b>Lighthouse keeper</b>I keep the light on. You keep an eye out for gold.</p></li>
+        <li><button type="button" aria-describedby="say-sage"><img src="img/folk/sage.webp" width="263" height="480" alt="" loading="lazy"><span class="name">Sage</span></button><p class="say" id="say-sage"><b>Navigator</b>The island's somewhere in this circle. The rest is up to you.</p></li>
+        <li><button type="button" aria-describedby="say-fern"><img src="img/folk/fern.webp" width="253" height="480" alt="" loading="lazy"><span class="name">Fern</span></button><p class="say" id="say-fern"><b>Beachcomber</b>The tide brings all sorts. Some of it looks lovely on an island.</p></li>
+        <li><button type="button" aria-describedby="say-rowan"><img src="img/folk/rowan.webp" width="245" height="480" alt="" loading="lazy"><span class="name">Rowan</span></button><p class="say" id="say-rowan"><b>Old sailor</b>I've seen the Lantern Gate lit once. Long ago.</p></li>
+        <li><button type="button" aria-describedby="say-biscuit"><img src="img/folk/biscuit.webp" width="225" height="480" alt="" loading="lazy"><span class="name">Biscuit</span></button><p class="say" id="say-biscuit"><b>Bell ringer</b>When the bell rings, something good is happening at the harbour!</p></li>
+        <li><button type="button" aria-describedby="say-marigold"><img src="img/folk/marigold.webp" width="345" height="480" alt="" loading="lazy"><span class="name">Marigold</span></button><p class="say" id="say-marigold"><b>Sunstone market</b>Garden fish fetch a little extra at my stall.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="board wrap" id="fish" aria-labelledby="fish-h">
+    <h2 class="shout" id="fish-h">Who's down there?</h2>
+    <p class="intro">79 creatures in the home sea and 81 more in the Drowned Garden. Each rarity has its own colour, just like in the game.</p>
     <ul class="shelf">
       <li class="card common"><img src="img/fish/clownfish.webp" alt="" loading="lazy"><b>Clownfish</b><span class="rarity">Common</span></li>
       <li class="card uncommon"><img src="img/fish/puffer.webp" alt="" loading="lazy"><b>Puffer</b><span class="rarity">Uncommon</span></li>
       <li class="card rare"><img src="img/fish/mandarin_fish.webp" alt="" loading="lazy"><b>Mandarin Fish</b><span class="rarity">Rare</span></li>
       <li class="card rare"><img src="img/fish/sea_turtle.webp" alt="" loading="lazy"><b>Green Sea Turtle</b><span class="rarity">Rare</span></li>
-      <li class="card rare"><img src="img/fish/moon_axolotl.webp" alt="" loading="lazy"><b>Moon Axolotl</b><span class="rarity">Rare</span></li>
       <li class="card epic"><img src="img/fish/hammerhead.webp" alt="" loading="lazy"><b>Hammerhead Shark</b><span class="rarity">Epic</span></li>
       <li class="card epic"><img src="img/fish/manta_ray.webp" alt="" loading="lazy"><b>Manta Ray</b><span class="rarity">Epic</span></li>
-      <li class="card epic"><img src="img/fish/leafy_seadragon.webp" alt="" loading="lazy"><b>Leafy Seadragon</b><span class="rarity">Epic</span></li>
       <li class="card legendary"><img src="img/fish/whale_shark.webp" alt="" loading="lazy"><b>Whale Shark</b><span class="rarity">Legendary</span></li>
-      <li class="card mythical"><img src="img/fish/sun_koi.webp" alt="" loading="lazy"><b>Sun Koi</b><span class="rarity">Mythical</span></li>
       <li class="card mythical"><img src="img/fish/kraken.webp" alt="" loading="lazy"><b>The Kraken</b><span class="rarity">Mythical</span></li>
-      <li class="card secret"><div><span class="q" aria-hidden="true">?</span><b>68 more</b><span class="rarity" style="--r:#5D7F99">Still hiding</span></div></li>
+      <li class="card rare garden"><img src="img/fish/mosaic_octopus.webp" alt="" loading="lazy"><b>Mosaic Octopus</b><span class="rarity">Rare</span><span class="from">Garden</span></li>
+      <li class="card legendary garden"><img src="img/fish/moss_dugong.webp" alt="" loading="lazy"><b>Moss Dugong</b><span class="rarity">Legendary</span><span class="from">Garden</span></li>
+      <li class="card legendary garden"><img src="img/fish/dragon_moray.webp" alt="" loading="lazy"><b>Lantern Dragon Moray</b><span class="rarity">Legendary</span><span class="from">Garden</span></li>
+      <li class="card mythical garden"><img src="img/fish/marble_phoenix.webp" alt="" loading="lazy"><b>Marble Phoenix Fish</b><span class="rarity">Mythical</span><span class="from">Garden</span></li>
     </ul>
+    <p class="shelf-note"><span class="key">Garden</span>fish live past the Lantern Gate, in the Drowned Garden</p>
   </section>
 
-  <div class="wavy" aria-hidden="true"></div>
-  <section class="zone wrap garden" id="garden" aria-labelledby="garden-h">
-    <div class="zone-head">
-      <h2 class="shout" id="garden-h">Past the Lantern Gate</h2>
-      <p>North of home, an old stone wall rises out of the sea. Behind its gate lies the Drowned Garden: jade water, sunken columns, marble statues and creatures nobody has seen in a hundred years. Some of them only bite on a line let down deep into the ruins.</p>
+  <section class="board wrap" id="price" aria-labelledby="price-h">
+    <div class="panel ledger">
+      <h2 id="price-h">How the game is paid for</h2>
+      <p>The home sea, its islands, its folk and its whole story cost nothing to play, for good. The Drowned Garden, and every sea we add after it, is one purchase at the Lantern Gate. Google Play shows the price in your own currency, and it's yours to keep on a new phone.</p>
+      <p class="never-head">Things you'll never pay for</p>
+      <ul class="never">
+        <li>Ads to skip</li>
+        <li>Energy or wait timers</li>
+        <li>Subscriptions</li>
+        <li>Loot boxes</li>
+        <li>Coins or gems</li>
+        <li>Pop-up offers</li>
+      </ul>
     </div>
-
-    <article class="scene">
-      <div class="talk">
-        <img class="folk" src="img/folk/rowan.webp" width="245" height="480" alt="">
-        <div class="bubble">
-          <span class="who">Rowan, Old sailor</span>
-          <h3>Wake the gate</h3>
-          <p>Once you know the home sea well, a letter tells you about the Lantern Gate. Bring it glowing fish to light its three lanterns, then open it and sail through. Inside are 81 new creatures to catch, three legends among them, each with a fight of its own, and new Fishpedia sets to fill.</p>
-        </div>
-      </div>
-      <div class="phone"><img src="img/screens/garden_pedia.webp" width="432" height="936" alt="The Fishpedia's Drowned Garden page, with temple wrasse, moss goby and sand dollar cards" loading="lazy"></div>
-    </article>
-
-    <article class="scene flip">
-      <div class="talk">
-        <img class="folk" src="img/folk/marigold.webp" width="345" height="480" alt="">
-        <div class="bubble">
-          <span class="who">Marigold, Sunstone market</span>
-          <h3>A harbour town of its own</h3>
-          <p>On Sunstone Isle there's a little town with new folk to meet. Marigold the otter pays extra for Garden fish at her market, Clove the badger and Sprig the frog have jobs for you, and the story carries on with them.</p>
-        </div>
-      </div>
-      <div class="snap"><img src="img/screens/garden_town.webp" width="640" height="800" alt="Sunstone Isle's town: half-timbered cottages and Marigold's striped market stall above the beach" loading="lazy"></div>
-    </article>
-
-    <ul class="postcards four">
-      <li>
-        <div class="phone"><img src="img/screens/garden_lantern.webp" width="432" height="936" alt="Rowan beside a cold stone lantern, asking for a glowing fish to light it" loading="lazy"></div>
-        <h3>Relight the old lanterns</h3>
-        <p>Five stone lanterns have been dark for a century. Each one you light shows on your chart, so you can sail back any time.</p>
-      </li>
-      <li>
-        <div class="phone"><img src="img/screens/garden_chest.webp" width="432" height="936" alt="Gold sparkles on the water above the ruins, next to the boat" loading="lazy"></div>
-        <h3>Fish up sunken treasure</h3>
-        <p>Gold sparkles over the ruins mark old chests on the seabed. Cast there to bring up marble decor for your island, a new paint for your boat and the pages of a long-lost letter.</p>
-      </li>
-      <li>
-        <div class="phone"><img src="img/screens/garden_rainbow.webp" width="432" height="936" alt="A rainbow over the Garden's sunken columns" loading="lazy"></div>
-        <h3>After the rain, a rainbow</h3>
-        <p>The Garden has weather of its own. Some of its fish only bite in the rain, and others come up when the rainbow is out.</p>
-      </li>
-      <li>
-        <div class="phone"><img src="img/screens/garden_herd.webp" width="432" height="936" alt="Three big mossy turtles with little gardens on their shells, with the words Turtle herd, follow them, above the boat" loading="lazy"></div>
-        <h3>Follow the turtle herd</h3>
-        <p>Big mossy turtles drift slowly across the Garden. Keep up behind them and the fish bite better, until they dive again.</p>
-      </li>
-    </ul>
-
-    <ul class="shelf garden-shelf">
-      <li class="card common"><img src="img/fish/temple_wrasse.webp" alt="" loading="lazy"><b>Temple Wrasse</b><span class="rarity">Common</span></li>
-      <li class="card uncommon"><img src="img/fish/bell_jelly.webp" alt="" loading="lazy"><b>Bell Jelly</b><span class="rarity">Uncommon</span></li>
-      <li class="card rare"><img src="img/fish/mosaic_octopus.webp" alt="" loading="lazy"><b>Mosaic Octopus</b><span class="rarity">Rare</span></li>
-      <li class="card epic"><img src="img/fish/crown_angelfish.webp" alt="" loading="lazy"><b>Crown Angelfish</b><span class="rarity">Epic</span></li>
-      <li class="card legendary"><img src="img/fish/moss_dugong.webp" alt="" loading="lazy"><b>Moss Dugong</b><span class="rarity">Legendary</span></li>
-      <li class="card mythical"><img src="img/fish/marble_phoenix.webp" alt="" loading="lazy"><b>Marble Phoenix Fish</b><span class="rarity">Mythical</span></li>
-    </ul>
-    <p class="shelf-note">The home sea is free. The Drowned Garden, and every sea we add after it, is one optional purchase at the gate. <a href="#pricing">See the price</a>.</p>
   </section>
 
-  <div class="wavy" aria-hidden="true"></div>
-  <section class="zone wrap pricing" id="pricing" aria-labelledby="pricing-h">
-    <div class="zone-head">
-      <h2 class="shout" id="pricing-h">Free to fish. Pay once, if you want more.</h2>
-      <p>The whole home sea is <strong>free, for good</strong>. If you fall in love with it, one small purchase opens every sea beyond the Lantern Gate. No ads, no timers, nothing to buy twice.</p>
-    </div>
-    <ul class="tickets">
-      <li class="ticket">
-        <span class="burst green" aria-hidden="true">FREE!</span>
-        <h3>The home sea</h3>
-        <p class="sub">Download it and play, no catch (well, lots of catches).</p>
-        <p class="price"><span class="big">Free</span><span class="once">forever</span></p>
-        <ul class="ticks">
-          <li>All 79 home-sea creatures, sea legends included</li>
-          <li>Every home-sea island, harbour friend and the whole home story</li>
-          <li>Whisker Key and Clover Holm: 22 island animals to look after</li>
-          <li>Boats, rods, crew upgrades and island building</li>
-          <li>Golden fish, real-month seasons, day and night</li>
-          <li>Every coin earned by fishing, never sold</li>
-        </ul>
-      </li>
-      <li class="ticket gold">
-        <span class="burst" aria-hidden="true">Pay<br>once!</span>
-        <h3>The Drowned Garden</h3>
-        <p class="sub">…and every new sea we add after it.</p>
-        <p class="price"><span class="big">$4.99</span><span class="once">one time</span></p>
-        <ul class="ticks">
-          <li>81 new creatures, three new sea legends among them, new sets and a whole new sea to explore</li>
-          <li>Toybox Isle and Ember Hollow: 32 more island animals</li>
-          <li>Sunstone's town, three new folk and the next part of the story</li>
-          <li>Stone lanterns, sunken treasure, the turtle herd, rain and rainbows</li>
-          <li>A Deep Reel for the fish that hide down in the ruins</li>
-          <li>Every future sea included, at no extra cost</li>
-          <li>Yours to keep: restore it on a new phone for free</li>
-          <li>Bought through Google Play; parents can require approval</li>
-        </ul>
-        <p class="fine">Price in US dollars. Google Play shows the price in your own currency at the gate, and watch out for a launch offer. Refunds go through Google Play.</p>
-      </li>
-    </ul>
-    <p class="never-head">Things you'll never pay for</p>
-    <ul class="never">
-      <li>Ads to skip</li>
-      <li>Energy or wait timers</li>
-      <li>Subscriptions</li>
-      <li>Loot boxes</li>
-      <li>Coins or gems</li>
-      <li>Pop-up offers</li>
-    </ul>
-  </section>
-
-  <div class="wavy" aria-hidden="true"></div>
-  <section class="zone wrap" id="families" aria-labelledby="families-h">
+  <section class="board wrap" id="families" aria-labelledby="families-h">
     <div class="family">
       <div class="panel">
         <span class="age" aria-hidden="true">9+<small>years</small></span>
         <h2 id="families-h">Safe for the whole family</h2>
-        <p>Hook &amp; Harbor is made for players aged 9 and up, and for grown-ups who like a calm game. Nothing is ever lost for good, storms are gentle, and you can play at your own pace.</p>
+        <p>Hook &amp; Harbor is made for players aged 9 and up, and for grown-ups who like a calm game. Nothing is ever lost for good, storms are gentle, and you play at your own pace.</p>
         <ul class="promises">
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No ads</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No accounts</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No chat with strangers</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Plays fully offline</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Collects no personal data</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No pushy purchases</li>
+          <li>No ads</li>
+          <li>No accounts</li>
+          <li>No chat with strangers</li>
+          <li>Plays fully offline</li>
+          <li>Collects no personal data</li>
+          <li>No pushy purchases</li>
         </ul>
-        <p>The whole home sea is free to play. One optional purchase opens the Lantern Gate to the Drowned Garden and every sea after it; it's offered only at the gate, through Google Play, which you can set to need a parent's approval. <a href="support.html">What's free and what isn't</a>.</p>
+        <p>The one optional purchase is offered only at the Lantern Gate, through Google Play, which you can set to need a parent's approval. <a href="support.html">What's included and what isn't</a>.</p>
         <p>Your progress is saved only on your phone. Read exactly what that means in our <a href="privacy.html">privacy policy</a>.</p>
       </div>
-      <img class="folk" src="img/folk/biscuit.webp" width="225" height="480" alt="" loading="lazy">
     </div>
   </section>
 
-  <div class="wavy" aria-hidden="true"></div>
-  <section class="zone wrap" id="test" aria-labelledby="test-h">
+  <section class="board wrap" id="test" aria-labelledby="test-h">
     <div class="panel test">
+      <img class="folk" src="img/folk/wren.webp" width="420" height="403" alt="" loading="lazy">
       <h2 id="test-h">Play it before anyone else</h2>
       <p>Hook &amp; Harbor is getting ready for Google Play. Before launch we're inviting players to try it on their Android phones and tell us what they think.</p>
       <ol class="steps">
@@ -412,10 +270,10 @@
         <li>Open the link on your phone, install the game, and play for a couple of weeks.</li>
       </ol>
       <a class="jelly" href="mailto:crescentbytes.games@gmail.com?subject=Hook%20%26%20Harbor%20tester">Ask to join the test</a>
-      <p style="margin-top:16px;font-size:15px;color:#8A6440">We only use your email to add you to the test and reply to you.</p>
+      <p class="small-print">We only use your email to add you to the test and reply to you.</p>
     </div>
   </section>
-
+</div>
 </main>
 
 <footer class="seabed">
@@ -430,5 +288,54 @@
     <p class="fine">Google Play is a trademark of Google LLC.</p>
   </div>
 </footer>
+
+<script>
+// The harbour folk: tap one to hear them (one at a time).
+document.querySelectorAll('.folk-row button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var li = b.parentNode, on = li.classList.contains('talking');
+    document.querySelectorAll('.folk-row li.talking').forEach(function (x) { x.classList.remove('talking'); });
+    if (!on) li.classList.add('talking');
+  });
+});
+</script>
+<script>
+// The screens strip: jelly arrows and a capsule that fills as you scroll.
+(function () {
+  var list = document.getElementById('screens');
+  var bar = list && list.parentNode.querySelector('.reel-bar');
+  if (!bar) return;
+  var fill = bar.querySelector('.reel-fill');
+  var prev = bar.querySelector('.prev'), next = bar.querySelector('.next');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show() {
+    var room = list.scrollWidth - list.clientWidth;
+    bar.hidden = room < 4;
+    if (room < 4) return;
+    var seen = list.clientWidth / list.scrollWidth;
+    fill.style.width = (seen * 100) + '%';
+    fill.style.left = ((list.scrollLeft / room) * (1 - seen) * 100) + '%';
+    prev.disabled = list.scrollLeft < 4;
+    next.disabled = list.scrollLeft > room - 4;
+  }
+  function step(dir) {
+    var card = list.querySelector('li');
+    var by = card ? card.getBoundingClientRect().width + 18 : 240;
+    list.scrollBy({ left: dir * by, behavior: still ? 'auto' : 'smooth' });
+  }
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
+  list.addEventListener('scroll', show, { passive: true });
+  addEventListener('resize', show);
+  show();
+})();
+</script>
+<script type="module">
+// Load the 3D voyage after the page is up; if it can't run, fall back to the pictures.
+const go = () => setTimeout(() => import('./js/voyage.js?v=af48550e').catch(() => document.documentElement.classList.remove('can3d')), 60);
+if (document.documentElement.classList.contains('can3d')) {
+  if (document.readyState === 'complete') go(); else addEventListener('load', go);
+}
+</script>
 </body>
 </html>
