@@ -280,6 +280,13 @@ a { color: inherit; }
 .seabed .mail { font-weight: 800; font-size: 17px; }
 .seabed .fine { color: #CFE7F2; font-size: 13px; }
 
+/* ---------- Discord (community) links: plain links, nothing loaded from Discord ---------- */
+.jelly .dc { width: 28px; height: 28px; flex: none; fill: currentColor; filter: drop-shadow(0 2px 0 rgba(120, 60, 0, .35)); }
+.seabed nav a.dc-link { display: inline-flex; align-items: center; gap: 7px; background: #5865F2; border-color: #C9CDFB; }
+.seabed nav a.dc-link:hover { background: #4752C4; }
+.seabed nav a.dc-link svg { width: 18px; height: 18px; fill: currentColor; }
+.crew-help .small-print { margin-top: 4px; font-size: 15px; color: var(--ink-soft); }
+
 /* ---------- Inner pages (support, privacy, credits) ---------- */
 .page-sky { padding: 92px 0 140px; text-align: center; position: relative; }
 .page-sky h1 { font-size: clamp(38px, 7vw, 60px); }
