@@ -128,6 +128,8 @@ html:not(.can3d) .stop-card { margin: 0 auto; }
   border: 3px solid var(--deep); font-size: 16px; line-height: 1.4; box-shadow: 0 4px 0 var(--deep);
 }
 .talk .bubble b { display: block; font-family: "Fredoka", sans-serif; font-weight: 600; color: #1F8C7A; }
+/* a small outlined tail that points at the speaker, clear of the words */
+.talk .bubble::after { width: 16px; height: 16px; left: -11px; bottom: 22px; border-radius: 0 0 0 3px; border-left: 3px solid var(--deep); border-bottom: 3px solid var(--deep); }
 
 /* the island picker: a navy capsule that sails along with the voyage */
 .chart {
@@ -306,6 +308,22 @@ html[data-isle="harbour"] .turn-hint, .turned .turn-hint, .ashore .turn-hint, ht
 
 /* phones: the Garden pill always gets its own line, so every Garden card matches */
 @media (max-width: 560px) {
+  /* island cards stay short enough to leave the island in view */
+  .ribbon { white-space: nowrap; font-size: min(28px, 6.6vw); padding: 5px 16px 7px; left: 12px; }
+  .stop-card { padding: 30px 18px 18px; font-size: 16px; line-height: 1.5; }
+  .stop-card h3 { margin-top: 12px; font-size: 19px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tools li { padding: 4px 11px 5px; border-radius: 999px; font-size: 0; }
+  .tools b { font-size: 15px; }
+  .keep { grid-template-columns: 92px 1fr; gap: 8px; }
+  .keep .folk { width: 92px; }
+  .keep ol { font-size: 15px; }
+  .talk { grid-template-columns: 92px 1fr; }
+  .talk .folk { width: 92px; }
+  .talk .bubble { font-size: 15px; padding: 9px 12px; }
+  .pass { padding: 13px 14px 10px; margin-top: 12px; }
+  .pass-head { font-size: 17px; margin-bottom: 8px; }
+  .pass .ticks { gap: 4px; }
   .card .from { display: table; margin: 5px auto 0; }
   .shelf-note { display: block; text-align: center; }
   .shelf-note .key { display: inline-block; margin-right: 6px; }
@@ -330,7 +348,7 @@ html[data-isle="harbour"] .turn-hint, .turned .turn-hint, .ashore .turn-hint, ht
 }
 .pass::before { left: -10px; border-left-color: transparent; border-bottom-color: transparent; transform: rotate(45deg); }
 .pass::after { right: -10px; border-right-color: transparent; border-top-color: transparent; transform: rotate(45deg); }
-.pass-head { margin: 0 0 10px; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 19px; color: #1F8C7A; }
+.pass-head { margin: 0 0 10px; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 19px; line-height: 1.15; color: #1F8C7A; }
 .pass .ticks li { font-size: 15px; }
 .pass-foot { margin: 10px 0 0; padding-top: 8px; border-top: 2px dashed #E9C46A; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
 
