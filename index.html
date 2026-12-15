@@ -29,7 +29,7 @@
 })();
 </script>
 <link rel="stylesheet" href="style.css?v=81b3bb50">
-<link rel="stylesheet" href="home.css?v=705f5bf1">
+<link rel="stylesheet" href="home.css?v=5e5dc09b">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -129,6 +129,16 @@
         <p class="bubble"><b>Rowan, old sailor</b>North of home, an old stone wall rises out of the sea. Light its three lanterns with glowing fish and the gate will open.</p>
       </div>
       <p>Behind it lies the Drowned Garden: jade water, sunken columns and 81 new creatures, three legends among them. Relight the old stone lanterns, fish up sunken treasure, follow the turtle herd and visit Sunstone's little town.</p>
+      <div class="pass">
+        <p class="pass-head">One purchase opens the Garden</p>
+        <ul class="ticks">
+          <li>81 new creatures, three legends among them</li>
+          <li>Toybox Isle and Ember Hollow, with all their animals</li>
+          <li>The turtle herd and Sunstone's little town</li>
+          <li>Every sea we add later, at no extra cost</li>
+        </ul>
+        <p class="pass-foot">Paid once at the Lantern Gate. Yours to keep, even on a new phone.</p>
+      </div>
       <img class="still" src="img/screens/garden_rainbow.webp" width="432" height="936" alt="A rainbow over the Garden's sunken columns" loading="lazy">
     </div>
   </section>
@@ -170,7 +180,7 @@
     <h2 class="shout" id="sea-h">Out at sea</h2>
     <p class="intro">Tap the sea to set a course, cast at a fishing spot and watch the float. You don't see what's on the hook until it's landed.</p>
     <div class="reel">
-    <ul class="screens" id="screens" tabindex="0" aria-label="Game screens">
+    <ul class="screens" id="screens" tabindex="0" aria-label="Game screens" data-reel>
       <li><img src="img/screens/fight.webp" width="432" height="936" alt="A fish fight underwater, with the line tension dial at the top" loading="lazy"><h3>Feel every bite</h3><p>Play the line against the tension dial until the fish tires.</p></li>
       <li><img src="img/screens/pedia.webp" width="432" height="936" alt="The Fishpedia, with caught fish shown as cards" loading="lazy"><h3>Fill your Fishpedia</h3><p>Every new catch gets a card. Fill the themed sets and earn stars.</p></li>
       <li><img src="img/screens/golden.webp" width="432" height="936" alt="A golden mahi-mahi catch card" loading="lazy"><h3>Watch for gold</h3><p>Now and then a fish comes up golden, worth three times as much.</p></li>
@@ -188,8 +198,9 @@
   <section class="board wrap" id="folk" aria-labelledby="folk-h">
     <h2 class="shout" id="folk-h">The harbour folk</h2>
     <p class="intro">Tap someone on the dock to say hello.</p>
+    <div class="reel">
     <div class="dock">
-      <ul class="folk-row">
+      <ul class="folk-row" id="folk-row" data-reel>
         <li><button type="button" aria-describedby="say-pepper"><img src="img/folk/pepper.webp" width="224" height="480" alt="" loading="lazy"><span class="name">Pepper</span></button><p class="say" id="say-pepper"><b>Harbourmaster</b>Welcome ashore! Your boat's tied up, your hold's empty. Let's fix that.</p></li>
         <li><button type="button" aria-describedby="say-miso"><img src="img/folk/miso.webp" width="329" height="480" alt="" loading="lazy"><span class="name">Miso</span></button><p class="say" id="say-miso"><b>Fish market</b>Bring me anything with fins. Something golden, and I'll pay three times over.</p></li>
         <li><button type="button" aria-describedby="say-bramble"><img src="img/folk/bramble.webp" width="263" height="480" alt="" loading="lazy"><span class="name">Bramble</span></button><p class="say" id="say-bramble"><b>Shipwright</b>That rowboat's done well. Want something with a sail?</p></li>
@@ -200,6 +211,12 @@
         <li><button type="button" aria-describedby="say-biscuit"><img src="img/folk/biscuit.webp" width="225" height="480" alt="" loading="lazy"><span class="name">Biscuit</span></button><p class="say" id="say-biscuit"><b>Bell ringer</b>When the bell rings, something good is happening at the harbour!</p></li>
         <li><button type="button" aria-describedby="say-marigold"><img src="img/folk/marigold.webp" width="345" height="480" alt="" loading="lazy"><span class="name">Marigold</span></button><p class="say" id="say-marigold"><b>Sunstone market</b>Garden fish fetch a little extra at my stall.</p></li>
       </ul>
+    </div>
+      <div class="reel-bar" hidden>
+        <button class="reel-btn prev" type="button" aria-controls="folk-row" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="reel-track" aria-hidden="true"><span class="reel-fill"></span></span>
+        <button class="reel-btn next" type="button" aria-controls="folk-row" aria-label="More harbour folk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </div>
   </section>
 
@@ -226,7 +243,30 @@
   <section class="board wrap" id="price" aria-labelledby="price-h">
     <div class="panel ledger">
       <h2 id="price-h">How the game is paid for</h2>
-      <p>The home sea, its islands, its folk and its whole story cost nothing to play, for good. The Drowned Garden, and every sea we add after it, is one purchase at the Lantern Gate. Google Play shows the price in your own currency, and it's yours to keep on a new phone.</p>
+      <p>No coins to buy and nothing to rent. The home sea is yours from the first day; one purchase at the Lantern Gate adds the Drowned Garden and every sea after it.</p>
+      <div class="two-seas">
+        <div class="sea-card home">
+          <p class="sea-head">Yours from the start</p>
+          <p class="sea-sub">The home sea, for good</p>
+          <ul class="ticks">
+            <li>79 creatures, five sea legends among them</li>
+            <li>Whisker Key and Clover Holm, with their animals</li>
+            <li>Your own island to build up, one size at a time</li>
+            <li>The harbour folk and the whole story</li>
+          </ul>
+        </div>
+        <div class="sea-card gate-side">
+          <p class="sea-head">One purchase at the Lantern Gate</p>
+          <p class="sea-sub">The Drowned Garden, and every sea after it</p>
+          <ul class="ticks">
+            <li>81 new creatures, three legends among them</li>
+            <li>Toybox Isle and Ember Hollow, with all their animals</li>
+            <li>The turtle herd, the stone lanterns and Sunstone's town</li>
+            <li>Every sea we add later, at no extra cost</li>
+          </ul>
+          <p class="sea-foot">Paid once. Google Play shows the price in your own currency, and it's yours to keep on a new phone.</p>
+        </div>
+      </div>
       <p class="never-head">Things you'll never pay for</p>
       <ul class="never">
         <li>Ads to skip</li>
@@ -317,10 +357,9 @@ document.querySelectorAll('.folk-row button').forEach(function (b) {
 });
 </script>
 <script>
-// The screens strip: jelly arrows and a capsule that fills as you scroll.
-(function () {
-  var list = document.getElementById('screens');
-  var bar = list && list.parentNode.querySelector('.reel-bar');
+// Sideways strips (the screens, the dock): jelly arrows and a capsule that fills as you scroll.
+document.querySelectorAll('[data-reel]').forEach(function (list) {
+  var bar = list.closest('.reel').querySelector('.reel-bar');
   if (!bar) return;
   var fill = bar.querySelector('.reel-fill');
   var prev = bar.querySelector('.prev'), next = bar.querySelector('.next');
@@ -328,6 +367,7 @@ document.querySelectorAll('.folk-row button').forEach(function (b) {
   function show() {
     var room = list.scrollWidth - list.clientWidth;
     bar.hidden = room < 4;
+    list.classList.toggle('more', room >= 4);
     if (room < 4) return;
     var seen = list.clientWidth / list.scrollWidth;
     fill.style.width = (seen * 100) + '%';
@@ -337,19 +377,20 @@ document.querySelectorAll('.folk-row button').forEach(function (b) {
   }
   function step(dir) {
     var card = list.querySelector('li');
-    var by = card ? card.getBoundingClientRect().width + 18 : 240;
+    var by = card ? card.getBoundingClientRect().width * (list.clientWidth > 700 ? 3 : 1) + 18 : 240;
     list.scrollBy({ left: dir * by, behavior: still ? 'auto' : 'smooth' });
   }
   prev.addEventListener('click', function () { step(-1); });
   next.addEventListener('click', function () { step(1); });
   list.addEventListener('scroll', show, { passive: true });
   addEventListener('resize', show);
+  addEventListener('load', show);
   show();
-})();
+});
 </script>
 <script type="module">
 // Load the 3D voyage after the page is up; if it can't run, fall back to the pictures.
-const go = () => setTimeout(() => import('./js/voyage.js?v=af48550e').catch(() => document.documentElement.classList.remove('can3d')), 60);
+const go = () => setTimeout(() => import('./js/voyage.js?v=adaaed6e').catch(() => document.documentElement.classList.remove('can3d')), 60);
 if (document.documentElement.classList.contains('can3d')) {
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
 }
