@@ -279,8 +279,8 @@ a { color: inherit; }
 .seabed p { margin: 6px 0; font-size: 15px; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
 .seabed .mail { font-weight: 800; font-size: 17px; }
 .seabed .fine { color: #CFE7F2; font-size: 13px; }
-.seabed .studio { margin: 20px 0 4px; }
-.seabed .studio img { display: block; width: 300px; max-width: 78vw; height: auto; margin: 0 auto; border-radius: 18px; border: 2px solid #8FD3F0; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+.seabed .studio { margin: 26px 0 16px; }
+.seabed .studio img { display: block; width: 320px; max-width: 78vw; height: auto; margin: 0 auto; border-radius: 18px; border: 2px solid #8FD3F0; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
 
 /* ---------- Discord (community) links: plain links, nothing loaded from Discord ---------- */
 .jelly .dc { width: 28px; height: 28px; flex: none; fill: currentColor; filter: drop-shadow(0 2px 0 rgba(120, 60, 0, .35)); }
